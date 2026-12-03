@@ -16,7 +16,7 @@ on:
 
 jobs:
   build:
-    uses: canonical/identity-team/.github/workflows/_rock-build.yaml@757289bb4cb3ca639bbc49945b07749a6432c4a0 # v1.20.1
+    uses: canonical/identity-team/.github/workflows/_rock-build.yaml@740d2652da0eb646fa9091d9ca4801a159598a77 # v1.22.0
     with:
       structure-tests-enabled: true
   gh-publish:
@@ -25,14 +25,14 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: canonical/identity-team/.github/workflows/_rock-gh-publish-third-party.yaml@757289bb4cb3ca639bbc49945b07749a6432c4a0 # v1.20.1
+    uses: canonical/identity-team/.github/workflows/_rock-gh-publish-third-party.yaml@740d2652da0eb646fa9091d9ca4801a159598a77 # v1.22.0
     with:
       rock: ${{ needs.build.outputs.rock }}
       candidate: true
   oci-publish:
     if: ${{ github.ref == 'refs/heads/main' }}
     needs: [build, promote]
-    uses: canonical/identity-team/.github/workflows/_rock-oci-publish.yaml@757289bb4cb3ca639bbc49945b07749a6432c4a0 # v1.20.1
+    uses: canonical/identity-team/.github/workflows/_rock-oci-publish.yaml@740d2652da0eb646fa9091d9ca4801a159598a77 # v1.22.0
     with:
       edge-release: false
       eol-stable-release: "3 month"
@@ -46,7 +46,7 @@ jobs:
       packages: read
       security-events: write
       actions: read
-    uses: canonical/identity-team/.github/workflows/_rock-scan.yaml@757289bb4cb3ca639bbc49945b07749a6432c4a0 # v1.20.1
+    uses: canonical/identity-team/.github/workflows/_rock-scan.yaml@740d2652da0eb646fa9091d9ca4801a159598a77 # v1.22.0
     with:
       image: ${{ needs.gh-publish.outputs.image }}
       exit-code: '1'
@@ -59,7 +59,7 @@ jobs:
     permissions:
       packages: write
       contents: write
-    uses: canonical/identity-team/.github/workflows/_rock-promote.yaml@757289bb4cb3ca639bbc49945b07749a6432c4a0 # v1.20.1
+    uses: canonical/identity-team/.github/workflows/_rock-promote.yaml@740d2652da0eb646fa9091d9ca4801a159598a77 # v1.22.0
     with:
       candidate-image: ${{ needs.gh-publish.outputs.image }}
       release-tag: ${{ needs.gh-publish.outputs.version }}
@@ -73,7 +73,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: canonical/identity-team/.github/workflows/oci-update-pr.yaml@757289bb4cb3ca639bbc49945b07749a6432c4a0 # v1.20.1
+    uses: canonical/identity-team/.github/workflows/oci-update-pr.yaml@740d2652da0eb646fa9091d9ca4801a159598a77 # v1.22.0
     with:
         oci-image: ${{ needs.promote.outputs.image }}
         repository: canonical/oauth2-proxy-k8s-operator
