@@ -34,7 +34,7 @@ permissions:
 
 jobs:
   open-issues:
-    uses: canonical/identity-team/.github/workflows/_rock-upstream-charm-issues.yaml@740d2652da0eb646fa9091d9ca4801a159598a77 # v1.22.0
+    uses: canonical/identity-team/.github/workflows/_rock-upstream-charm-issues.yaml@3bb917ddb9822cb50a4b51445881c347f9da9443 # v1.23.1
     with:
       target-branch: ${{ inputs.target-branch || 'main' }}
       to-version: ${{ inputs.to-version }}
